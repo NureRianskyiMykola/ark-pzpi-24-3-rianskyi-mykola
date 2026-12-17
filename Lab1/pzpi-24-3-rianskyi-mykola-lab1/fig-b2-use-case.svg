@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640" width="920" height="640">
+  <defs>
+    <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#000000" stroke-width="1.5" />
+    </marker>
+    <style>
+      .boundary { fill: #ffffff; stroke: #000000; stroke-width: 2; }
+      .uc { fill: #ffffff; stroke: #000000; stroke-width: 1.5; }
+      .actor-line { fill: none; stroke: #000000; stroke-width: 1.5; }
+      .assoc { fill: none; stroke: #000000; stroke-width: 1.4; }
+      .dashed { fill: none; stroke: #000000; stroke-width: 1.4; stroke-dasharray: 6,4; }
+      .title { font-family: Arial, sans-serif; font-size: 15px; font-weight: bold; fill: #000000; text-anchor: middle; }
+      .label { font-family: Arial, sans-serif; font-size: 13px; fill: #000000; text-anchor: middle; }
+      .stereo { font-family: Arial, sans-serif; font-size: 12px; font-style: italic; fill: #000000; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="920" height="640" fill="#ffffff" />
+
+  <!-- Межа системи -->
+  <rect class="boundary" x="195" y="20" width="530" height="595" />
+  <text class="title" x="460" y="45">Система обліку та приймального тестування модулів</text>
+
+  <!-- Актор 1: Інженер приймання (ліворуч вгорі) -->
+  <circle class="actor-line" cx="85" cy="125" r="14" />
+  <line class="actor-line" x1="85" y1="139" x2="85" y2="177" />
+  <line class="actor-line" x1="60" y1="152" x2="110" y2="152" />
+  <line class="actor-line" x1="85" y1="177" x2="65" y2="205" />
+  <line class="actor-line" x1="85" y1="177" x2="105" y2="205" />
+  <text class="label" x="85" y="224">Інженер</text>
+  <text class="label" x="85" y="240">приймання</text>
+
+  <!-- Актор 2: Керівник лабораторії (ліворуч посередині) -->
+  <circle class="actor-line" cx="85" cy="325" r="14" />
+  <line class="actor-line" x1="85" y1="339" x2="85" y2="377" />
+  <line class="actor-line" x1="60" y1="352" x2="110" y2="352" />
+  <line class="actor-line" x1="85" y1="377" x2="65" y2="405" />
+  <line class="actor-line" x1="85" y1="377" x2="105" y2="405" />
+  <text class="label" x="85" y="424">Керівник</text>
+  <text class="label" x="85" y="440">лабораторії</text>
+
+  <!-- Актор 3: Постачальник (ліворуч внизу) -->
+  <circle class="actor-line" cx="85" cy="505" r="14" />
+  <line class="actor-line" x1="85" y1="519" x2="85" y2="557" />
+  <line class="actor-line" x1="60" y1="532" x2="110" y2="532" />
+  <line class="actor-line" x1="85" y1="557" x2="65" y2="585" />
+  <line class="actor-line" x1="85" y1="557" x2="105" y2="585" />
+  <text class="label" x="85" y="604">Постачальник</text>
+
+  <!-- Актор 4: IoT-стенд (праворуч вгорі) -->
+  <circle class="actor-line" cx="835" cy="145" r="14" />
+  <line class="actor-line" x1="835" y1="159" x2="835" y2="197" />
+  <line class="actor-line" x1="810" y1="172" x2="860" y2="172" />
+  <line class="actor-line" x1="835" y1="197" x2="815" y2="225" />
+  <line class="actor-line" x1="835" y1="197" x2="855" y2="225" />
+  <text class="label" x="835" y="244">IoT-стенд</text>
+  <text class="label" x="835" y="260">(Raspberry Pi)</text>
+
+  <!-- Актор 5: Адміністратор (праворуч внизу) -->
+  <circle class="actor-line" cx="835" cy="485" r="14" />
+  <line class="actor-line" x1="835" y1="499" x2="835" y2="537" />
+  <line class="actor-line" x1="810" y1="512" x2="860" y2="512" />
+  <line class="actor-line" x1="835" y1="537" x2="815" y2="565" />
+  <line class="actor-line" x1="835" y1="537" x2="855" y2="565" />
+  <text class="label" x="835" y="584">Адміністратор</text>
+
+  <!-- Прецеденти (ліва колонка: cx=320, rx=105) -->
+  <ellipse class="uc" cx="320" cy="98" rx="105" ry="27" />
+  <text class="label" x="320" y="94">Сканування QR</text>
+  <text class="label" x="320" y="110">та фото пломби</text>
+
+  <ellipse class="uc" cx="320" cy="176" rx="105" ry="27" />
+  <text class="label" x="320" y="172">Запуск локального</text>
+  <text class="label" x="320" y="188">приймального тесту</text>
+
+  <ellipse class="uc" cx="320" cy="254" rx="105" ry="27" />
+  <text class="label" x="320" y="250">Офлайн-фіксація</text>
+  <text class="label" x="320" y="266">та синхронізація</text>
+
+  <ellipse class="uc" cx="320" cy="345" rx="105" ry="27" />
+  <text class="label" x="320" y="341">Перегляд каталогу</text>
+  <text class="label" x="320" y="357">та порівняння тестів</text>
+
+  <ellipse class="uc" cx="320" cy="435" rx="105" ry="27" />
+  <text class="label" x="320" y="431">Погодження паспорта</text>
+  <text class="label" x="320" y="447">та акта передачі</text>
+
+  <ellipse class="uc" cx="320" cy="545" rx="105" ry="27" />
+  <text class="label" x="320" y="541">Передача партії модулів</text>
+  <text class="label" x="320" y="557">та даних постачальника</text>
+
+  <!-- Прецеденти (права колонка: cx=600, rx=105) -->
+  <ellipse class="uc" cx="600" cy="176" rx="105" ry="27" />
+  <text class="label" x="600" y="172">Виконання тесту та</text>
+  <text class="label" x="600" y="188">передача телеметрії</text>
+
+  <ellipse class="uc" cx="600" cy="360" rx="105" ry="27" />
+  <text class="label" x="600" y="356">Генерація LLM-чернетки</text>
+  <text class="label" x="600" y="372">технічного паспорта</text>
+
+  <ellipse class="uc" cx="600" cy="525" rx="105" ry="27" />
+  <text class="label" x="600" y="521">Керування ролями,</text>
+  <text class="label" x="600" y="537">порогами й архівом</text>
+
+  <!-- Асоціації -->
+  <line class="assoc" x1="115" y1="150" x2="215" y2="98" />
+  <line class="assoc" x1="115" y1="162" x2="215" y2="176" />
+  <line class="assoc" x1="115" y1="175" x2="215" y2="254" />
+
+  <line class="assoc" x1="115" y1="355" x2="215" y2="345" />
+  <line class="assoc" x1="115" y1="370" x2="215" y2="435" />
+
+  <line class="assoc" x1="115" y1="538" x2="215" y2="545" />
+
+  <line class="assoc" x1="805" y1="176" x2="705" y2="176" />
+  <line class="assoc" x1="805" y1="520" x2="705" y2="525" />
+
+  <!-- Include-залежності -->
+  <line class="dashed" x1="425" y1="176" x2="495" y2="176" marker-end="url(#open-arrow)" />
+  <text class="stereo" x="460" y="164">&lt;&lt;include&gt;&gt;</text>
+
+  <line class="dashed" x1="425" y1="435" x2="505" y2="375" marker-end="url(#open-arrow)" />
+  <text class="stereo" x="492" y="422">&lt;&lt;include&gt;&gt;</text>
+</svg>

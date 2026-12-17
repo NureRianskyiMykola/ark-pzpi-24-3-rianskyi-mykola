@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 540" width="940" height="540">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000" />
+    </marker>
+    <style>
+      .state { fill: #ffffff; stroke: #000000; stroke-width: 1.5; }
+      .trans { fill: none; stroke: #000000; stroke-width: 1.5; }
+      .sname { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #000000; text-anchor: middle; }
+      .tlabel { font-family: Arial, sans-serif; font-size: 12px; fill: #000000; text-anchor: middle; }
+      .tlabel-left { font-family: Arial, sans-serif; font-size: 12px; fill: #000000; text-anchor: end; }
+      .tlabel-right { font-family: Arial, sans-serif; font-size: 12px; fill: #000000; text-anchor: start; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="940" height="540" fill="#ffffff" />
+
+  <!-- Початковий стан -->
+  <circle cx="55" cy="95" r="11" fill="#000000" />
+
+  <!-- Ряд 1 станів -->
+  <rect class="state" x="115" y="65" width="165" height="60" rx="12" />
+  <text class="sname" x="197" y="100">Зареєстрований</text>
+
+  <rect class="state" x="370" y="65" width="180" height="60" rx="12" />
+  <text class="sname" x="460" y="92">Очікує</text>
+  <text class="sname" x="460" y="109">тестування</text>
+
+  <rect class="state" x="640" y="65" width="170" height="60" rx="12" />
+  <text class="sname" x="725" y="100">На тестуванні</text>
+
+  <!-- Ряд 2 станів -->
+  <rect class="state" x="640" y="230" width="170" height="60" rx="12" />
+  <text class="sname" x="725" y="265">Тест пройдено</text>
+
+  <rect class="state" x="370" y="230" width="180" height="60" rx="12" />
+  <text class="sname" x="460" y="257">Паспорт</text>
+  <text class="sname" x="460" y="274">сформовано</text>
+
+  <rect class="state" x="115" y="230" width="165" height="60" rx="12" />
+  <text class="sname" x="197" y="257">Погоджено</text>
+  <text class="sname" x="197" y="274">до передачі</text>
+
+  <!-- Ряд 3 станів -->
+  <rect class="state" x="115" y="425" width="165" height="60" rx="12" />
+  <text class="sname" x="197" y="460">Передано</text>
+
+  <!-- Кінцевий стан -->
+  <circle cx="350" cy="455" r="14" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+  <circle cx="350" cy="455" r="9" fill="#000000" />
+
+  <rect class="state" x="420" y="425" width="150" height="60" rx="12" />
+  <text class="sname" x="495" y="460">Архівовано</text>
+
+  <rect class="state" x="665" y="425" width="150" height="60" rx="12" />
+  <text class="sname" x="740" y="460">Відхилено</text>
+
+  <!-- Переходи -->
+  <!-- Початок -> Зареєстрований -->
+  <line class="trans" x1="66" y1="95" x2="115" y2="95" marker-end="url(#arrow)" />
+
+  <!-- Зареєстрований -> Очікує тестування -->
+  <line class="trans" x1="280" y1="95" x2="370" y2="95" marker-end="url(#arrow)" />
+  <text class="tlabel" x="325" y="70">QR + фото</text>
+  <text class="tlabel" x="325" y="84">пломби</text>
+
+  <!-- Очікує тестування -> На тестуванні -->
+  <line class="trans" x1="550" y1="95" x2="640" y2="95" marker-end="url(#arrow)" />
+  <text class="tlabel" x="595" y="70">Запуск</text>
+  <text class="tlabel" x="595" y="84">IoT-тесту</text>
+
+  <!-- На тестуванні -> Тест пройдено -->
+  <line class="trans" x1="725" y1="125" x2="725" y2="230" marker-end="url(#arrow)" />
+  <text class="tlabel-right" x="733" y="172">Норми</text>
+  <text class="tlabel-right" x="733" y="187">дотримано</text>
+
+  <!-- Тест пройдено -> Паспорт сформовано -->
+  <line class="trans" x1="640" y1="260" x2="550" y2="260" marker-end="url(#arrow)" />
+  <text class="tlabel" x="595" y="236">LLM-чернетка</text>
+  <text class="tlabel" x="595" y="250">паспорта</text>
+
+  <!-- Паспорт сформовано -> Погоджено до передачі -->
+  <line class="trans" x1="370" y1="260" x2="280" y2="260" marker-end="url(#arrow)" />
+  <text class="tlabel" x="325" y="236">Погодження</text>
+  <text class="tlabel" x="325" y="250">у вебклієнті</text>
+
+  <!-- Погоджено до передачі -> Передано -->
+  <line class="trans" x1="197" y1="290" x2="197" y2="425" marker-end="url(#arrow)" />
+  <text class="tlabel-left" x="188" y="352">Підписання</text>
+  <text class="tlabel-left" x="188" y="367">акта передачі</text>
+
+  <!-- Передано -> Кінцевий стан -->
+  <line class="trans" x1="280" y1="455" x2="336" y2="455" marker-end="url(#arrow)" />
+
+  <!-- На тестуванні -> Відхилено (права гілка) -->
+  <path class="trans" d="M 810 95 L 850 95 L 850 455 L 815 455" marker-end="url(#arrow)" />
+  <text class="tlabel-right" x="857" y="265">Перегрів або</text>
+  <text class="tlabel-right" x="857" y="280">аномалія</text>
+  <text class="tlabel-right" x="857" y="295">струму</text>
+
+  <!-- Відхилено -> Очікує тестування (повторний тест через відкритий коридор) -->
+  <path class="trans" d="M 740 425 L 740 355 L 595 355 L 595 170 L 460 170 L 460 125" marker-end="url(#arrow)" />
+  <text class="tlabel" x="668" y="346">Повторний тест</text>
+
+  <!-- Відхилено -> Архівовано -->
+  <line class="trans" x1="665" y1="455" x2="570" y2="455" marker-end="url(#arrow)" />
+  <text class="tlabel" x="617" y="432">Списання /</text>
+  <text class="tlabel" x="617" y="446">повернення</text>
+
+  <!-- Архівовано -> Кінцевий стан -->
+  <line class="trans" x1="420" y1="455" x2="364" y2="455" marker-end="url(#arrow)" />
+</svg>

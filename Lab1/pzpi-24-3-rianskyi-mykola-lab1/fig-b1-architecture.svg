@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 620" width="920" height="620">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000" />
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #000000; stroke-width: 1.5; }
+      .group-box { fill: #ffffff; stroke: #000000; stroke-width: 2; }
+      .title { font-family: Arial, sans-serif; font-size: 15px; font-weight: bold; fill: #000000; text-anchor: middle; }
+      .label { font-family: Arial, sans-serif; font-size: 13px; fill: #000000; text-anchor: middle; }
+      .edge-label { font-family: Arial, sans-serif; font-size: 12px; fill: #000000; text-anchor: middle; }
+      .edge { fill: none; stroke: #000000; stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="920" height="620" fill="#ffffff" />
+
+  <!-- IoT-стенд -->
+  <rect class="group-box" x="20" y="25" width="260" height="310" rx="6" />
+  <text class="title" x="150" y="50">IoT-стенд (Raspberry Pi)</text>
+
+  <rect class="box" x="40" y="68" width="220" height="50" rx="3" />
+  <text class="label" x="150" y="90">Датчики (INA219 струм,</text>
+  <text class="label" x="150" y="107">DS18B20 температура)</text>
+
+  <rect class="box" x="40" y="134" width="220" height="62" rx="3" />
+  <text class="label" x="150" y="155">Python-агент тестування</text>
+  <text class="label" x="150" y="172">(контрольний тест,</text>
+  <text class="label" x="150" y="188">журнал телеметрії)</text>
+
+  <rect class="box" x="40" y="212" width="220" height="50" rx="3" />
+  <text class="label" x="150" y="234">Захищений локальний API</text>
+  <text class="label" x="150" y="251">(TLS для смартфона)</text>
+
+  <rect class="box" x="40" y="278" width="220" height="42" rx="3" />
+  <text class="label" x="150" y="304">Локальний буфер (SQLite)</text>
+
+  <!-- Мобільний застосунок -->
+  <rect class="group-box" x="20" y="405" width="290" height="190" rx="6" />
+  <text class="title" x="165" y="429">Мобільний застосунок</text>
+  <text class="label" x="165" y="447">(Android / Kotlin)</text>
+
+  <rect class="box" x="35" y="462" width="122" height="52" rx="3" />
+  <text class="label" x="96" y="484">QR-сканер</text>
+  <text class="label" x="96" y="501">серійного номера</text>
+
+  <rect class="box" x="173" y="462" width="122" height="52" rx="3" />
+  <text class="label" x="234" y="484">Фото пломби</text>
+  <text class="label" x="234" y="501">(SHA-256 хеш)</text>
+
+  <rect class="box" x="35" y="528" width="122" height="52" rx="3" />
+  <text class="label" x="96" y="550">Керування</text>
+  <text class="label" x="96" y="567">локальним тестом</text>
+
+  <rect class="box" x="173" y="528" width="122" height="52" rx="3" />
+  <text class="label" x="234" y="550">Офлайн-черга</text>
+  <text class="label" x="234" y="567">(Room DB)</text>
+
+  <!-- Серверна частина -->
+  <rect class="group-box" x="365" y="25" width="245" height="445" rx="6" />
+  <text class="title" x="487" y="50">Серверна частина (Backend)</text>
+
+  <rect class="box" x="385" y="68" width="205" height="64" rx="3" />
+  <text class="label" x="487" y="89">Web API та бізнес-логіка</text>
+  <text class="label" x="487" y="106">(модулі, продавці, стани,</text>
+  <text class="label" x="487" y="122">акти передачі)</text>
+
+  <rect class="box" x="385" y="148" width="205" height="62" rx="3" />
+  <text class="label" x="487" y="168">Модуль телеметрії</text>
+  <text class="label" x="487" y="185">(потік і пакетні дані</text>
+  <text class="label" x="487" y="201">температури й споживання)</text>
+
+  <rect class="box" x="385" y="226" width="205" height="62" rx="3" />
+  <text class="label" x="487" y="246">LLM-сервіс паспортів</text>
+  <text class="label" x="487" y="263">(чернетка опису модуля</text>
+  <text class="label" x="487" y="279">за фактичними тестами)</text>
+
+  <rect class="box" x="385" y="304" width="205" height="64" rx="3" />
+  <text class="label" x="487" y="325">PostgreSQL</text>
+  <text class="label" x="487" y="342">(реєстр модулів, тести,</text>
+  <text class="label" x="487" y="358">користувачі, акти)</text>
+
+  <rect class="box" x="385" y="384" width="205" height="64" rx="3" />
+  <text class="label" x="487" y="405">Файлове сховище (S3)</text>
+  <text class="label" x="487" y="422">(фото пломб, архів</text>
+  <text class="label" x="487" y="438">паспортів та PDF-актів)</text>
+
+  <!-- Вебклієнт -->
+  <rect class="group-box" x="700" y="25" width="200" height="270" rx="6" />
+  <text class="title" x="800" y="50">Вебклієнт (SPA)</text>
+
+  <rect class="box" x="720" y="72" width="160" height="54" rx="3" />
+  <text class="label" x="800" y="95">Каталог пристроїв</text>
+  <text class="label" x="800" y="112">та їхніх станів</text>
+
+  <rect class="box" x="720" y="142" width="160" height="54" rx="3" />
+  <text class="label" x="800" y="165">Порівняння</text>
+  <text class="label" x="800" y="182">результатів тестів</text>
+
+  <rect class="box" x="720" y="212" width="160" height="62" rx="3" />
+  <text class="label" x="800" y="233">Погодження</text>
+  <text class="label" x="800" y="250">паспортів та актів</text>
+  <text class="label" x="800" y="266">передачі</text>
+
+  <!-- Зв'язки -->
+  <!-- IoT -> Server (HTTPS телеметрія) -->
+  <path class="edge" d="M 280 175 L 365 175" marker-end="url(#arrow)" />
+  <text class="edge-label" x="322" y="152">HTTPS</text>
+  <text class="edge-label" x="322" y="166">REST API</text>
+  <text class="edge-label" x="322" y="192">(телеметрія)</text>
+
+  <!-- IoT <-> Mobile (Локальний захищений API) -->
+  <path class="edge" d="M 150 335 L 150 405" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+  <text class="edge-label" x="228" y="365">Локальний TLS API</text>
+  <text class="edge-label" x="228" y="381">(запуск, статус)</text>
+
+  <!-- Mobile -> Server (HTTPS синхронізація) -->
+  <path class="edge" d="M 310 505 L 487 505 L 487 470" marker-end="url(#arrow)" />
+  <text class="edge-label" x="455" y="525">HTTPS REST API</text>
+  <text class="edge-label" x="455" y="541">(синхронізація офлайн-приймання, QR, фото)</text>
+
+  <!-- Web <-> Server (HTTPS JSON) -->
+  <path class="edge" d="M 610 105 L 700 105" marker-start="url(#arrow)" marker-end="url(#arrow)" />
+  <text class="edge-label" x="655" y="85">HTTPS</text>
+  <text class="edge-label" x="655" y="99">REST API</text>
+  <text class="edge-label" x="655" y="122">(JSON)</text>
+</svg>

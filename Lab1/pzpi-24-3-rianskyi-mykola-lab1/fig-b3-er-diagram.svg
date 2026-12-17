@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 660" width="940" height="660">
+  <defs>
+    <style>
+      .entity { fill: #ffffff; stroke: #000000; stroke-width: 1.5; }
+      .header-line { stroke: #000000; stroke-width: 1.5; }
+      .rel { fill: none; stroke: #000000; stroke-width: 1.5; }
+      .ename { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #000000; text-anchor: middle; }
+      .attr { font-family: Arial, sans-serif; font-size: 12px; fill: #000000; }
+      .card { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #000000; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="940" height="660" fill="#ffffff" />
+
+  <!-- РЯД 1: Seller, ComputeModule, SealEvidence -->
+  <!-- Seller -->
+  <rect class="entity" x="25" y="25" width="230" height="125" />
+  <line class="header-line" x1="25" y1="53" x2="255" y2="53" />
+  <text class="ename" x="140" y="44">Seller</text>
+  <text class="attr" x="35" y="72">PK  seller_id : UUID</text>
+  <text class="attr" x="35" y="90">    name : String</text>
+  <text class="attr" x="35" y="108">    contact_info : String</text>
+  <text class="attr" x="35" y="126">    rating : Decimal</text>
+
+  <!-- ComputeModule -->
+  <rect class="entity" x="345" y="25" width="250" height="150" />
+  <line class="header-line" x1="345" y1="53" x2="595" y2="53" />
+  <text class="ename" x="470" y="44">ComputeModule</text>
+  <text class="attr" x="355" y="72">PK  module_id : UUID</text>
+  <text class="attr" x="355" y="90">FK  seller_id : UUID</text>
+  <text class="attr" x="355" y="108">    serial_number : String</text>
+  <text class="attr" x="355" y="126">    model : String</text>
+  <text class="attr" x="355" y="144">    status : Enum</text>
+  <text class="attr" x="355" y="162">    created_at : Timestamp</text>
+
+  <!-- SealEvidence -->
+  <rect class="entity" x="685" y="25" width="230" height="150" />
+  <line class="header-line" x1="685" y1="53" x2="915" y2="53" />
+  <text class="ename" x="800" y="44">SealEvidence</text>
+  <text class="attr" x="695" y="72">PK  evidence_id : UUID</text>
+  <text class="attr" x="695" y="90">FK  module_id : UUID</text>
+  <text class="attr" x="695" y="108">    photo_url : String</text>
+  <text class="attr" x="695" y="126">    sha256_hash : String</text>
+  <text class="attr" x="695" y="144">    captured_at : Timestamp</text>
+  <text class="attr" x="695" y="162">    synced_at : Timestamp</text>
+
+  <!-- РЯД 2: TransferAct, TechnicalPassport, AcceptanceTest -->
+  <!-- TransferAct -->
+  <rect class="entity" x="25" y="245" width="240" height="150" />
+  <line class="header-line" x1="25" y1="273" x2="265" y2="273" />
+  <text class="ename" x="145" y="264">TransferAct</text>
+  <text class="attr" x="35" y="292">PK  act_id : UUID</text>
+  <text class="attr" x="35" y="310">FK  module_id : UUID</text>
+  <text class="attr" x="35" y="328">FK  approver_id : UUID</text>
+  <text class="attr" x="35" y="346">    status : Enum</text>
+  <text class="attr" x="35" y="364">    signed_at : Timestamp</text>
+  <text class="attr" x="35" y="382">    pdf_archive_url : String</text>
+
+  <!-- TechnicalPassport -->
+  <rect class="entity" x="345" y="245" width="250" height="150" />
+  <line class="header-line" x1="345" y1="273" x2="595" y2="273" />
+  <text class="ename" x="470" y="264">TechnicalPassport</text>
+  <text class="attr" x="355" y="292">PK  passport_id : UUID</text>
+  <text class="attr" x="355" y="310">FK  module_id : UUID</text>
+  <text class="attr" x="355" y="328">FK  approved_by : UUID</text>
+  <text class="attr" x="355" y="346">    llm_draft : Text</text>
+  <text class="attr" x="355" y="364">    approved_text : Text</text>
+  <text class="attr" x="355" y="382">    version : Integer</text>
+
+  <!-- AcceptanceTest -->
+  <rect class="entity" x="665" y="245" width="250" height="170" />
+  <line class="header-line" x1="665" y1="273" x2="915" y2="273" />
+  <text class="ename" x="790" y="264">AcceptanceTest</text>
+  <text class="attr" x="675" y="292">PK  test_id : UUID</text>
+  <text class="attr" x="675" y="310">FK  module_id : UUID</text>
+  <text class="attr" x="675" y="328">FK  engineer_id : UUID</text>
+  <text class="attr" x="675" y="346">    started_at : Timestamp</text>
+  <text class="attr" x="675" y="364">    avg_temp_c : Decimal</text>
+  <text class="attr" x="675" y="382">    peak_power_w : Decimal</text>
+  <text class="attr" x="675" y="400">    result : Enum</text>
+
+  <!-- РЯД 3: User, TelemetrySample -->
+  <!-- User -->
+  <rect class="entity" x="345" y="485" width="250" height="140" />
+  <line class="header-line" x1="345" y1="513" x2="595" y2="513" />
+  <text class="ename" x="470" y="504">User</text>
+  <text class="attr" x="355" y="532">PK  user_id : UUID</text>
+  <text class="attr" x="355" y="550">    full_name : String</text>
+  <text class="attr" x="355" y="568">    email : String</text>
+  <text class="attr" x="355" y="586">    role : Enum</text>
+  <text class="attr" x="355" y="604">    password_hash : String</text>
+
+  <!-- TelemetrySample -->
+  <rect class="entity" x="665" y="485" width="250" height="155" />
+  <line class="header-line" x1="665" y1="513" x2="915" y2="513" />
+  <text class="ename" x="790" y="504">TelemetrySample</text>
+  <text class="attr" x="675" y="532">PK  sample_id : BigInt</text>
+  <text class="attr" x="675" y="550">FK  test_id : UUID</text>
+  <text class="attr" x="675" y="568">    recorded_at : Timestamp</text>
+  <text class="attr" x="675" y="586">    temp_c : Decimal</text>
+  <text class="attr" x="675" y="604">    current_a : Decimal</text>
+  <text class="attr" x="675" y="622">    voltage_v : Decimal</text>
+
+  <!-- Зв'язки (ортогональні, без перетинів) -->
+  <!-- Seller (1) -- (0..*) ComputeModule -->
+  <line class="rel" x1="255" y1="90" x2="345" y2="90" />
+  <text class="card" x="263" y="83">1</text>
+  <text class="card" x="318" y="83">0..*</text>
+
+  <!-- ComputeModule (1) -- (0..*) SealEvidence -->
+  <line class="rel" x1="595" y1="90" x2="685" y2="90" />
+  <text class="card" x="603" y="83">1</text>
+  <text class="card" x="658" y="83">0..*</text>
+
+  <!-- ComputeModule (1) -- (0..*) TransferAct -->
+  <path class="rel" d="M 345 155 L 145 155 L 145 245" />
+  <text class="card" x="328" y="148">1</text>
+  <text class="card" x="152" y="237">0..*</text>
+
+  <!-- ComputeModule (1) -- (0..*) TechnicalPassport -->
+  <line class="rel" x1="470" y1="175" x2="470" y2="245" />
+  <text class="card" x="477" y="192">1</text>
+  <text class="card" x="477" y="237">0..*</text>
+
+  <!-- ComputeModule (1) -- (0..*) AcceptanceTest -->
+  <path class="rel" d="M 560 175 L 560 210 L 790 210 L 790 245" />
+  <text class="card" x="567" y="192">1</text>
+  <text class="card" x="797" y="237">0..*</text>
+
+  <!-- AcceptanceTest (1) -- (1..*) TelemetrySample -->
+  <line class="rel" x1="790" y1="415" x2="790" y2="485" />
+  <text class="card" x="797" y="432">1</text>
+  <text class="card" x="797" y="477">1..*</text>
+
+  <!-- User (1) -- (0..*) TransferAct -->
+  <path class="rel" d="M 345 555 L 145 555 L 145 395" />
+  <text class="card" x="328" y="548">1</text>
+  <text class="card" x="152" y="412">0..*</text>
+
+  <!-- User (1) -- (0..*) TechnicalPassport -->
+  <line class="rel" x1="470" y1="485" x2="470" y2="395" />
+  <text class="card" x="477" y="477">1</text>
+  <text class="card" x="477" y="412">0..*</text>
+
+  <!-- User (1) -- (0..*) AcceptanceTest -->
+  <path class="rel" d="M 560 485 L 560 450 L 725 450 L 725 415" />
+  <text class="card" x="567" y="477">1</text>
+  <text class="card" x="732" y="432">0..*</text>
+</svg>
